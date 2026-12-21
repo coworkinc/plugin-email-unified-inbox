@@ -53,9 +53,9 @@ function Row({ href, label, icon: Icon, iconColor, count, active, onSelect }: {
 			onClick={onSelect}
 			title={label}
 			aria-current={active ? "page" : undefined}
-			className={`flex items-center gap-3 rounded-r-full pr-3 text-sm ${mobile ? "min-h-11" : "h-8"} ${minimal ? "justify-center pl-3" : "pl-6"} ${active ? "bg-accent-selected font-semibold text-accent-strong" : "text-fg hover:bg-surface-strong"}`}
+			className={`flex items-center gap-3 rounded-r-full pr-3 text-sm ${mobile ? "min-h-11" : "h-8"} ${minimal ? "justify-center pl-3" : "pl-6"} ${active ? "bg-accent-selected font-semibold text-fg" : "text-fg hover:bg-surface-strong"}`}
 		>
-			<Icon className="h-4 w-4 shrink-0" style={iconColor ? { color: iconColor } : undefined} />
+			<Icon weight={active ? "fill" : undefined} className="h-4 w-4 shrink-0" style={iconColor ? { color: iconColor } : undefined} />
 			{!minimal && <span className="min-w-0 flex-1 truncate">{label}</span>}
 			{!minimal && !!count && <span className="text-xs text-fg-muted">{count > 99 ? "99+" : count}</span>}
 		</Link>
