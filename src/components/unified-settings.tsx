@@ -9,7 +9,7 @@ import { VIEWS } from "./views";
 
 function Toggle({ id, label, detail, checked, disabled, onChange }: { id: string; label: ReactNode; detail?: string; checked: boolean; disabled: boolean; onChange: (next: boolean) => void }) {
 	return (
-		<div className="flex items-center justify-between gap-4">
+		<div className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
 			<div className="min-w-0">
 				<Label htmlFor={id}>{label}</Label>
 				{detail && <p className="truncate text-xs text-fg-muted">{detail}</p>}
@@ -35,7 +35,7 @@ export function UnifiedSettings() {
 
 	return (
 		<div className="flex flex-col gap-4 md:flex-row-reverse md:items-start">
-			<nav aria-label="Unified inbox settings" className="flex gap-px md:sticky md:top-24 md:w-44 md:shrink-0 md:flex-col">
+			<nav aria-label="Unified inbox settings" className="flex gap-px md:sticky md:top-13 md:-mr-2 md:w-44 md:shrink-0 md:flex-col">
 				{PAGES.map((item) => (
 					<Button
 						key={item.id}
@@ -49,8 +49,8 @@ export function UnifiedSettings() {
 					</Button>
 				))}
 			</nav>
-			<Panel padding="none" className="min-w-0 flex-1">
-					<div className="space-y-3">
+			<Panel padding="lg" className="min-w-0 flex-1">
+				<div className="divide-y divide-line">
 						{page.id === "sections" && VIEWS.map((view) => (
 							<Toggle
 								key={view.href}

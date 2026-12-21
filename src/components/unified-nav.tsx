@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@mailflare/plugin-sdk/host/components/language-provider";
 import { ChevronDown, ChevronRight, Inbox, Tag } from "@mailflare/plugin-sdk/host/components/icons";
 import { useSelectedMailbox } from "@mailflare/plugin-sdk/host/components/mailbox-provider";
@@ -62,7 +62,7 @@ function Row({ href, label, icon: Icon, iconColor, count, active, onSelect }: {
 	);
 }
 
-export function UnifiedNav() {
+export function UnifiedNav({ normal }: { normal?: ReactNode }) {
 	const { t } = useLanguage();
 	const pathname = usePathname();
 	const { minimal } = useSidebar();
@@ -71,18 +71,26 @@ export function UnifiedNav() {
 	const [folders, setFolders] = useState<Record<string, Folder[]>>({});
 	const [closed, setClosed] = useState<string[]>(() => readStored<string[]>(CLOSED_KEY, []));
 	const restored = useRef(false);
-	const { shown, sections } = useChoice(mailboxes);
+	const { shown, sections, single } = useChoice(mailboxes);
+	const only = single ? shown?.[0] : undefined;
 
 	// After a reload the app picks one inbox; put "all inboxes" back. Later, picking an inbox anywhere ends it.
 	useEffect(() => {
-		if (isLoading) return;
+		if (isLoading || single === undefined) return;
+		// The normal menu has no "all inboxes".
+		if (only) {
+			restored.current = true;
+			writeStored(ALL_KEY, false);
+			if (!selectedMailbox) setSelectedMailbox(only);
+			return;
+		}
 		if (!restored.current) {
 			restored.current = true;
 			if (readStored(ALL_KEY, false)) setSelectedMailbox(null);
 			return;
 		}
 		writeStored(ALL_KEY, !selectedMailbox);
-	}, [isLoading, selectedMailbox, setSelectedMailbox]);
+	}, [isLoading, single, only, selectedMailbox, setSelectedMailbox]);
 
 	const ids = (shown ?? []).map((mailbox) => mailbox.id).join();
 	useEffect(() => {
@@ -124,6 +132,9 @@ export function UnifiedNav() {
 		writeStored(CLOSED_KEY, next);
 		setClosed(next);
 	}
+
+	// Also while loading, since one inbox is the default.
+	if (single !== false && normal) return normal;
 
 	return (
 		<nav className="flex flex-col gap-0.5">
