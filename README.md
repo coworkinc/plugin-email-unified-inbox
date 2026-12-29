@@ -5,7 +5,7 @@ Replaces the Email left menu: views over all inboxes on top, then each inbox wit
 List it in Mailflare's `mailflare.config.json`; the build downloads it:
 
 ```json
-{ "plugins": { "email-unified-inbox": "1.0.0" } }
+{ "plugins": { "email-unified-inbox": "1.0.2" } }
 ```
 
 It needs a Mailflare and an Email app with the `mail.navigation` slot.
